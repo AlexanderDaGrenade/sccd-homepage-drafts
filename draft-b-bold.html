@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SCCD Training — Draft B</title>
+<meta name="description" content="SCCD Training — courses and free one-to-one support to help you become a teacher in England.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#BF2925; --red-2:#e0392f; --amber:#F3A604;
+  --night:#0f1220; --night-2:#171b2e; --night-3:#22273f; --fog:#a7acc4;
+  --bg:#f6f6f9; --ink:#0f1220; --muted:#5b6078; --line:#e3e4ec;
+  --head:"Sora",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.025em;line-height:1.05}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);color:var(--amber);background:rgba(243,166,4,.1);border:1px solid rgba(243,166,4,.3);padding:6px 12px;border-radius:99px}
+.tag.dark{color:var(--red);background:rgba(191,41,37,.07);border-color:rgba(191,41,37,.2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:12px;font:600 15px var(--body);transition:transform .2s ease,background .2s,box-shadow .2s;cursor:pointer;border:0}
+.btn:active{transform:scale(.97)}
+.btn-amber{background:var(--amber);color:var(--night)}.btn-amber:hover{box-shadow:0 10px 30px -8px rgba(243,166,4,.6)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-2)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.15)}.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.ph{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(140deg,#2a2f4a,#1a1e33)}
+.ph::after{content:attr(data-label);position:absolute;left:14px;bottom:12px;font:600 12px var(--body);color:var(--fog)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+header.solid{background:rgba(15,18,32,.88);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;color:#fff;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px var(--head);letter-spacing:-.02em}
+.logo i{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--red),var(--amber));display:block}
+.menu{display:flex;list-style:none;gap:2px;align-items:center}
+.menu>li{position:relative}
+.menu>li>a{display:block;padding:10px 13px;font-size:14.5px;font-weight:500;color:#d7d9e6;border-radius:8px}
+.menu>li>a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.dd{position:absolute;top:calc(100% + 6px);left:0;min-width:320px;list-style:none;background:var(--night-2);border:1px solid var(--night-3);border-radius:14px;padding:8px;opacity:0;visibility:hidden;transform:translateY(6px);transition:.18s ease;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.menu>li:hover .dd,.menu>li:focus-within .dd{opacity:1;visibility:visible;transform:none}
+.dd a{display:block;padding:10px 12px;border-radius:8px;font-size:14px;color:#d7d9e6}
+.dd a:hover{background:var(--night-3);color:#fff}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;font-size:24px;cursor:pointer}
+
+/* hero */
+.hero{background:radial-gradient(900px 500px at 85% 10%,rgba(191,41,37,.35),transparent 60%),radial-gradient(700px 400px at 10% 90%,rgba(243,166,4,.14),transparent 60%),var(--night);color:#fff;padding:150px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);font-weight:800;margin:22px 0}
+.hero h1 span{background:linear-gradient(90deg,var(--amber),#ffcf5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--fog);font-size:19px;max-width:540px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero-card{position:relative;height:540px}
+.hero-card .ph{position:absolute;inset:0 0 0 40px}
+.float{position:absolute;z-index:3;background:rgba(23,27,46,.92);backdrop-filter:blur(8px);border:1px solid var(--night-3);border-radius:16px;padding:16px 18px;color:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.float strong{display:block;font:800 26px var(--head)}
+.float small{color:var(--fog);font-size:13px}
+.f1{left:0;bottom:60px}.f2{right:-10px;top:40px}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:48px}
+.trust span{font-size:13px;color:var(--fog);border:1px solid var(--night-3);padding:7px 12px;border-radius:99px}
+
+section{padding:100px 0}
+.sh{max-width:720px;margin-bottom:48px}
+.sh h2{font-size:clamp(34px,4.4vw,56px);margin-top:16px}
+.sh p{color:var(--muted);font-size:18px;margin-top:16px}
+
+/* steps — interactive */
+.steps-ui{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:.2s ease;position:relative}
+.step .num{font:800 14px var(--head);color:var(--muted);display:flex;align-items:center;gap:8px}
+.step .num::before{content:"";width:28px;height:4px;border-radius:4px;background:var(--line);transition:.2s}
+.step h3{font-size:18px;margin-top:14px;letter-spacing:-.01em}
+.step[aria-selected="true"]{background:var(--night);color:#fff;border-color:var(--night);transform:translateY(-4px)}
+.step[aria-selected="true"] .num{color:var(--amber)}
+.step[aria-selected="true"] .num::before{background:var(--amber);width:44px}
+.step-detail{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.step-detail p{font-size:18px;color:var(--muted);max-width:720px}
+.step-detail strong{color:var(--ink)}
+
+/* salary band */
+.band{background:var(--night);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(191,41,37,.5),transparent 70%)}
+.band .num{font:800 clamp(56px,8vw,110px)/1 var(--head);letter-spacing:-.04em;position:relative}
+.band .num em{font-style:normal;color:var(--amber)}
+.band p{color:var(--fog);font-size:18px;position:relative}
+.band .btn{margin-top:22px;position:relative}
+
+/* courses */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;font:500 14px var(--body);cursor:pointer;transition:.15s}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;min-height:220px;transition:transform .25s ease,box-shadow .25s ease,opacity .2s}
+.c:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(15,18,32,.4)}
+.c .lvl{font:800 40px/1 var(--head);color:var(--red);letter-spacing:-.04em}
+.c .lvl small{font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.c h3{font-size:19px;letter-spacing:-.01em}
+.c .go{margin-top:auto;font-weight:600;font-size:14px;display:flex;justify-content:space-between;color:var(--muted)}
+.c:hover .go{color:var(--red)}
+.c.hide{display:none}
+.c.place{background:linear-gradient(135deg,var(--red),#8f1d1a);color:#fff;border:0}
+.c.place .lvl,.c.place .go{color:#fff}.c.place .lvl small{color:rgba(255,255,255,.75)}
+
+/* gallery strip */
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip .ph{flex:0 0 300px;height:380px;scroll-snap-align:start}
+
+/* reviews */
+.dark-sec{background:var(--night);color:#fff}
+.dark-sec .sh p{color:var(--fog)}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.r{background:var(--night-2);border:1px solid var(--night-3);border-radius:18px;padding:28px}
+.r .s{color:var(--amber);letter-spacing:2px}
+.r p{font-size:18px;margin:14px 0 22px;color:#e6e7f0}
+.r small{color:var(--fog)}
+.acc{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:64px}
+.acc div{border:1px solid var(--night-3);border-radius:14px;height:96px;display:grid;place-items:center;color:var(--fog);font:600 14px var(--body);text-align:center;padding:10px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:24px;padding:44px}
+.cbox h2{font-size:clamp(30px,3.6vw,46px);margin:16px 0}
+.cbox p{color:var(--muted);margin-bottom:12px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.way{border:1px solid var(--line);border-radius:14px;padding:18px;transition:.2s}
+.way:hover{border-color:var(--red);background:#fff8f7}
+.way b{display:block;font-family:var(--head)}
+.way span{font-size:14px;color:var(--muted)}
+.form{background:var(--night);color:#fff;border-radius:24px;padding:40px}
+.form h3{font-size:24px;margin-bottom:6px}
+.form p{color:var(--fog);font-size:14px;margin-bottom:22px}
+.form label{display:block;font-size:13px;color:var(--fog);margin:14px 0 6px}
+.form input,.form select{width:100%;background:var(--night-2);border:1px solid var(--night-3);border-radius:10px;padding:13px 14px;color:#fff;font:16px var(--body)}
+.form input:focus,.form select:focus{outline:2px solid var(--amber);outline-offset:1px}
+.form .btn{width:100%;justify-content:center;margin-top:22px}
+
+footer{background:var(--night);color:var(--fog);padding:72px 0 30px;font-size:14.5px;border-top:1px solid var(--night-3)}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
+footer h4{color:#fff;font:700 14px var(--head);margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a:hover{color:#fff}
+.bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--night-3);margin-top:48px;padding-top:22px;font-size:13px}
+
+@media (max-width:1040px){
+  .menu{display:none}.burger{display:block}
+  .menu.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:78px;left:0;right:0;background:var(--night);padding:12px 16px 22px;border-bottom:1px solid var(--night-3);max-height:calc(100vh - 78px);overflow:auto}
+  .menu.open .dd{position:static;opacity:1;visibility:visible;transform:none;background:transparent;border:0;box-shadow:none;padding-left:12px;min-width:0}
+  .hero .wrap,.band,.contact{grid-template-columns:1fr}
+  .hero-card{height:400px}
+  .steps-ui{grid-template-columns:1fr 1fr}
+  .cgrid,.rgrid{grid-template-columns:1fr 1fr}
+  .acc{grid-template-columns:repeat(3,1fr)}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding:68px 0}
+  .hero{padding:120px 0 64px}
+  .hero-card{height:320px}.hero-card .ph{left:0}
+  .f2{right:8px}
+  .steps-ui{grid-template-columns:1fr}
+  .step-detail{grid-template-columns:1fr;padding:24px}
+  .band{padding:32px 22px}
+  .cgrid,.rgrid,.fg,.ways{grid-template-columns:1fr}
+  .acc{grid-template-columns:1fr 1fr}
+  .cbox,.form{padding:28px 20px}
+  .strip .ph{flex-basis:240px;height:300px}
+}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="wrap nav">
+  <a class="logo" href="#"><i></i>SCCD Training</a>
+  <ul class="menu" id="menu">
+    <li><a href="#">About Us</a><ul class="dd"><li><a href="#">What We Do</a></li><li><a href="#">Our Team</a></li><li><a href="#">FAQ</a></li><li><a href="#">Policies</a></li><li><a href="#reviews">Testimonials</a></li></ul></li>
+    <li><a href="#courses">Train to Teach ▾</a><ul class="dd"><li><a href="#courses">Level 5 Diploma in Teaching</a></li><li><a href="#courses">Level 3 Diploma in Supporting Teaching &amp; Learning</a></li><li><a href="#courses">Level 3 Diploma in Early Years Educator</a></li><li><a href="#courses">Level 3 Certificate in Supporting Teaching &amp; Learning</a></li><li><a href="#courses">Level 3 Certificate in Assessing (Qualified Assessor)</a></li><li><a href="#courses">Level 3 Award in SENCO</a></li><li><a href="#courses">Guaranteed Placements</a></li></ul></li>
+    <li><a href="#">Placements</a></li>
+    <li><a href="#salary">Salaries</a></li>
+    <li><a href="#">Non-UK Students ▾</a><ul class="dd"><li><a href="#">Sponsorship Route</a></li><li><a href="#">Overseas Teachers</a></li><li><a href="#">PSW</a></li></ul></li>
+    <li><a href="#">Blog</a></li>
+    <li><a class="btn btn-amber" href="#contact" style="padding:10px 18px;margin-left:10px">Free consultation</a></li>
+  </ul>
+  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="tag">● Over a decade helping people achieve QTLS</span>
+    <h1>Inspire the <span>next generation</span></h1>
+    <p>Thinking about a career in education? Explore our range of courses designed to help you break into the teaching sector, or reach out to us for more information.</p>
+    <div class="ctas"><a class="btn btn-amber" href="#contact">Book a free consultation</a><a class="btn btn-ghost" href="#courses">Browse courses →</a></div>
+    <div class="trust"><span>ISO 9001:2015</span><span>NCFE</span><span>Pearson</span><span>Matrix QM</span><span>Cyber Essentials</span></div>
+  </div>
+  <div class="hero-card">
+    <div class="ph" data-label="Photo: trainee teacher in class"><img src="assets/photo-1.jpg" alt="" onerror="this.remove()"></div>
+    <div class="float f1"><strong>£30–35k</strong><small>Starting salary for qualified teachers</small></div>
+    <div class="float f2"><strong>5 steps</strong><small>From first chat to first classroom</small></div>
+  </div>
+</div></section>
+
+<section id="steps"><div class="wrap">
+  <div class="sh"><span class="tag dark">Steps to become a teacher</span><h2>Your path into teaching, in five steps</h2>
+  <p>SCCD has over a decade in helping individuals achieve Qualified Teacher Learning and Skills (QTLS), which you need to teach in many primary and secondary schools and sixth form colleges in England.</p></div>
+  <div class="steps-ui" role="tablist" aria-label="Steps to become a teacher">
+    <button class="step" role="tab" aria-selected="true" data-i="0"><span class="num">01</span><h3>Check your qualifications</h3></button>
+    <button class="step" role="tab" aria-selected="false" data-i="1"><span class="num">02</span><h3>Get a FREE consultation</h3></button>
+    <button class="step" role="tab" aria-selected="false" data-i="2"><span class="num">03</span><h3>Register with SCCD</h3></button>
+    <button class="step" role="tab" aria-selected="false" data-i="3"><span class="num">04</span><h3>Start training &amp; get work experience</h3></button>
+    <button class="step" role="tab" aria-selected="false" data-i="4"><span class="num">05</span><h3>Get qualified &amp; start your career</h3></button>
+  </div>
+  <div class="step-detail" role="tabpanel"><p id="stepText"></p><a class="btn btn-red" href="https://sccdtraining.co.uk/steps-to-become-a-teacher/">Full guide →</a></div>
+</div></section>
+
+<section id="salary" style="padding-top:0"><div class="wrap">
+  <div class="band">
+    <div class="num">£30k<em>–</em>35k</div>
+    <div><p>All qualified teachers will now receive a starting salary of no less than £30,000 to £35,000 (with higher rates applicable in London).</p><a class="btn btn-amber" href="#">Find out more about salaries &amp; benefits</a></div>
+  </div>
+</div></section>
+
+<section id="courses" style="padding-top:0"><div class="wrap">
+  <div class="sh"><span class="tag dark">Train to teach</span><h2>Find the right qualification</h2></div>
+  <div class="filters" role="group" aria-label="Filter courses">
+    <button class="chip" aria-pressed="true" data-f="all">All courses</button>
+    <button class="chip" aria-pressed="false" data-f="teach">Teaching</button>
+    <button class="chip" aria-pressed="false" data-f="support">Teaching support</button>
+    <button class="chip" aria-pressed="false" data-f="early">Early years</button>
+    <button class="chip" aria-pressed="false" data-f="sen">SEN</button>
+    <button class="chip" aria-pressed="false" data-f="assess">Assessing</button>
+  </div>
+  <div class="cgrid">
+    <a class="c" data-t="teach" href="#"><div class="lvl"><small>Level</small>5</div><h3>Diploma in Teaching</h3><span class="go">View course <span>→</span></span></a>
+    <a class="c" data-t="support" href="#"><div class="lvl"><small>Level</small>3</div><h3>Diploma in Supporting Teaching &amp; Learning</h3><span class="go">View course <span>→</span></span></a>
+    <a class="c" data-t="early" href="#"><div class="lvl"><small>Level</small>3</div><h3>Diploma in Early Years Educator</h3><span class="go">View course <span>→</span></span></a>
+    <a class="c" data-t="support" href="#"><div class="lvl"><small>Level</small>3</div><h3>Certificate in Supporting Teaching &amp; Learning</h3><span class="go">View course <span>→</span></span></a>
+    <a class="c" data-t="assess" href="#"><div class="lvl"><small>Level</small>3</div><h3>Certificate in Assessing the Quality of Assessment (Qualified Assessor)</h3><span class="go">View course <span>→</span></span></a>
+    <a class="c" data-t="sen" href="#"><div class="lvl"><small>Level</small>3</div><h3>Award in SENCO</h3><span class="go">View course <span>→</span></span></a>
+    <a class="c place" data-t="all" href="#"><div class="lvl"><small>Included</small>✓</div><h3>Guaranteed Placements &amp; Placement Services</h3><span class="go">How placements work <span>→</span></span></a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><span class="tag dark">Gallery</span><h2>Inspiring SCCD Training</h2><p>A gallery of educational wonders: our learners, classrooms and celebrations.</p></div>
+  <div class="strip">
+    <div class="ph" data-label="Gallery 1"><img src="assets/photo-4.jpg" alt="" onerror="this.remove()"></div>
+    <div class="ph" data-label="Gallery 2"><img src="assets/photo-5.jpg" alt="" onerror="this.remove()"></div>
+    <div class="ph" data-label="Gallery 3"><img src="assets/photo-6.jpg" alt="" onerror="this.remove()"></div>
+    <div class="ph" data-label="Gallery 4"><img src="assets/photo-7.jpg" alt="" onerror="this.remove()"></div>
+    <div class="ph" data-label="Gallery 5"><img src="assets/photo-8.jpg" alt="" onerror="this.remove()"></div>
+    <div class="ph" data-label="Gallery 6"><img src="assets/photo-9.jpg" alt="" onerror="this.remove()"></div>
+  </div>
+</div></section>
+
+<section class="dark-sec" id="reviews"><div class="wrap">
+  <div class="sh"><span class="tag">What our students say</span><h2>Why choose SCCD Training</h2><p>Talk to an adviser with years of teaching experience to find out if teaching is for you. Chat by phone, text or email.</p></div>
+  <div class="rgrid">
+    <div class="r"><div class="s">★★★★★</div><p>“I came to SCCD with an overseas degree and no idea where to start. My adviser mapped out the Level 5 route, sorted my placement, and I’m now teaching Year 9 science in Greenwich.”</p><small><strong style="color:#fff">Adaeze O.</strong> · Level 5 Diploma in Teaching</small></div>
+    <div class="r"><div class="s">★★★★★</div><p>“The evening sessions fitted around my job as a TA, so I never fell behind. Tutors actually reply on WhatsApp, which made such a difference.”</p><small><strong style="color:#fff">Sarah M.</strong> · Level 3 Diploma in Supporting Teaching &amp; Learning</small></div>
+    <div class="r"><div class="s">★★★★★</div><p>“The free consultation was honest about what I needed. Six months later I’m working in a nursery I love and planning my next qualification.”</p><small><strong style="color:#fff">Priya K.</strong> · Level 3 Diploma in Early Years Educator</small></div>
+  </div>
+  <div class="acc"><div>ISO 9001:2015</div><div>NCFE</div><div>Matrix QM</div><div>Cyber Essentials</div><div>Pearson</div><div>Registered</div></div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <div class="cbox">
+    <span class="tag dark">Get free one-to-one support</span>
+    <h2>Talk to us</h2>
+    <p>Whether it’s just an idea or you’re ready to apply, you could get personalised support from an adviser with years of teaching experience. Chat to them by phone, email or text as little or as often as you need.</p>
+    <p><strong>Monday to Friday, 10am until 7:00pm</strong>, except on bank holidays.</p>
+    <div class="ways">
+      <a class="way" href="http://wa.me/447715527519"><b>Live chat</b><span>Chat online via WhatsApp</span></a>
+      <a class="way" href="tel:02038277872"><b>Call us</b><span>0203 827 7872</span></a>
+      <a class="way" href="mailto:enquiries@sccdtraining.co.uk"><b>Email</b><span>enquiries@sccdtraining.co.uk</span></a>
+      <a class="way" href="https://maps.google.com/?q=Island+Business+Centre+Wellington+St+Woolwich+SE18+6PF"><b>Visit</b><span>18-36 Island Business Centre, Wellington St, Woolwich SE18 6PF</span></a>
+    </div>
+  </div>
+  <form class="form" onsubmit="event.preventDefault();this.querySelector('.btn').textContent='Thanks, we’ll be in touch ✓'">
+    <h3>Request a call back</h3>
+    <p>Leave your details and an adviser will call you back within one working day.</p>
+    <label for="n">Full name</label><input id="n" autocomplete="name" required>
+    <label for="p">Phone number</label><input id="p" type="tel" autocomplete="tel" required>
+    <label for="i">I’m interested in</label>
+    <select id="i"><option>Not sure yet — advise me</option><option>Level 5 Diploma in Teaching</option><option>Supporting Teaching &amp; Learning</option><option>Early Years Educator</option><option>Qualified Assessor</option><option>SENCO</option><option>Non-UK / sponsorship route</option></select>
+    <button class="btn btn-amber" type="submit">Request call back</button>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a class="logo" href="#" style="color:#fff;margin-bottom:14px"><i></i>SCCD Training</a><p>Inspiring the Next Generation of Educators</p></div>
+    <div><h4>Quick links</h4><ul><li><a href="https://sccdtraining.co.uk/steps-to-become-a-teacher/">Steps to become a teacher</a></li><li><a href="#">Sign up for updates</a></li><li><a href="#reviews">Testimonials</a></li><li><a href="#">Placement Service</a></li><li><a href="#">Search</a></li><li><a href="https://sccdtraining.co.uk/contact-us/">Website feedback</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="tel:02038277872">0203 827 7872</a></li><li><a href="mailto:enquiries@sccdtraining.co.uk">enquiries@sccdtraining.co.uk</a></li><li>18-36 Island Business Centre, Wellington St, Woolwich SE18 6PF</li></ul></div>
+    <div><h4>Follow us</h4><ul><li><a href="http://wa.me/447715527519">WhatsApp</a></li><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">X / Twitter</a></li><li><a href="#">YouTube</a></li></ul></div>
+  </div>
+  <div class="bottom"><span>© SCCD Training Ltd · Company Number: 12315130</span><span>Draft B — Bold</span></div>
+</div></footer>
+
+<script>
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>30);onScroll();addEventListener('scroll',onScroll,{passive:true});
+const b=document.querySelector('.burger'),m=document.getElementById('menu');
+b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);hdr.classList.add('solid')});
+const texts=[
+ "<strong>Check your qualifications.</strong> See what you already hold and what you’ll need to teach in primary, secondary or sixth form settings in England.",
+ "<strong>Get a FREE consultation</strong> to determine the right path for you. Any one of our highly experienced consultants can advise you on the right steps for your circumstances.",
+ "<strong>Register with SCCD.</strong> Enrol on the course that fits your goals, with an adviser beside you throughout.",
+ "<strong>Start training and get work experience</strong>, with guaranteed placements so you build real classroom experience as you learn.",
+ "<strong>Get qualified and start your new career!</strong> Work towards QTLS and step into a role with a starting salary of £30,000–£35,000."];
+const steps=[...document.querySelectorAll('.step')],st=document.getElementById('stepText');
+const pick=i=>{steps.forEach((s,j)=>s.setAttribute('aria-selected',i===j));st.innerHTML=texts[i]};
+steps.forEach(s=>s.addEventListener('click',()=>pick(+s.dataset.i)));pick(0);
+const chips=[...document.querySelectorAll('.chip')],cards=[...document.querySelectorAll('.c')];
+chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;cards.forEach(k=>k.classList.toggle('hide',f!=='all'&&k.dataset.t!==f&&k.dataset.t!=='all'))}));
+</script>
+</body>
+</html>
